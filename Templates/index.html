@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Japanese OCR Web App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Japanese OCR Web App</h1>
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <label>Select Image:</label>
+      <input type="file" name="image" required>
+
+      <label>Text Direction:</label>
+      <select name="direction">
+        <option value="jpn">Horizontal (Left to Right)</option>
+        <option value="jpn_vert">Vertical (Top to Bottom)</option>
+      </select>
+
+      <button type="submit">Upload and OCR</button>
+    </form>
+
+    {% if result %}
+    <h2>OCR Result:</h2>
+    <pre>{{ result }}</pre>
+    {% endif %}
+
+    {% if download_url %}
+    <div class="download-button">
+      <a href="{{ download_url }}">
+        <button>Download Result as .txt</button>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</body>
+
+</html>
